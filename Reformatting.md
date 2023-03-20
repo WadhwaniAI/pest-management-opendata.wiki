@@ -156,6 +156,8 @@ $> python src/wadhwaniai_/build-output.py \
 
 # MMDetection
 
+_This format is experimental_
+
 [MMDetection](https://github.com/open-mmlab/mmdetection) is an object
 detection framework developed by OpenMMLab.
 
