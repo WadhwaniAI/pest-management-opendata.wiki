@@ -190,3 +190,58 @@ $> zcat $ROOT/data/metadata/20220629-1312/dev.csv.gz | \
 		--data-root $ROOT/data \
 		--split train > train.json
 ```
+
+# Ultralytics YOLOv5
+
+YOLO is a popular object detection system. There are several
+implementations online; we support
+"[v5](https://github.com/ultralytics/yolov5)" which is rigorously
+maintained by Ultralytics.
+
+## Basic usage
+
+```bash
+$> ./bin/to-mmdetection.sh -d data -o /desired/output/location
+```
+
+After execution, the output location (`-o`) will contain a structure
+that YOLO can parse:
+
+```bash
+$> tree -F -L 1 /desired/output/location
+/desired/output/location
+├── config.yaml
+├── images/
+├── labels/
+├── test.txt
+├── train.cache
+├── train.txt
+├── val.cache
+└── val.txt
+
+2 directories, 6 files
+```
+
+Training can then commence by pointing YOLOv5's train script at that
+location:
+
+```bash
+$> python /path/to/yolov5/train.py --data /desired/output/location/config.yaml ...
+```
+
+### Flattened image naming
+
+The images directory that is created will contain symlinks back to the
+original images in `data`. To honor the flat-file structure that
+YOLOv5 likes, image symlink names are changed from `xx/yy.jpg` to
+`xx-yy.jpg`; perform:
+
+```bash
+$> tree /desired/output/location/images/ | head
+```
+
+to see this difference. Please keep this in mind when performing
+evaluation, as YOLOv5 [may
+resolve](https://github.com/ultralytics/yolov5/blob/3e55763d45f9c5f8217e4dad5ba1e6c1f42e3bf8/utils/dataloaders.py#L246)
+the symlink path when loading data, and in turn reporting inference
+boxes.
