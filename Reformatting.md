@@ -201,7 +201,7 @@ maintained by Ultralytics.
 ## Basic usage
 
 ```bash
-$> ./bin/to-mmdetection.sh -d data -o /desired/output/location
+$> ./bin/to-ultralytics.sh -d data -o /desired/output/location
 ```
 
 After execution, the output location (`-o`) will contain a structure
