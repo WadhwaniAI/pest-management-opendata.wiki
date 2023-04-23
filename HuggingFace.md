@@ -3,7 +3,7 @@ framework.
 
 ```python
 from datasets import load_dataset
-dataset = load_dataset('jerome-ai/pest-management-opendata', streaming=True)
+dataset = load_dataset('wadhwaniai/pest-management-opendata', streaming=True)
 ```
 
 Because of the datasets size, it is recommended that the streaming
