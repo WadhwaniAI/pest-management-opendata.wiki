@@ -55,6 +55,28 @@ data/metadata/
 In this case, the development and test CSVs would be considered to be
 under version 20220629-1312.
 
+### Version info
+
+#### 20220912-2056
+
+Initial version! Used by:
+
+* [Harvard
+  AC297R](https://github.com/harvard-ac297r-wadhwani-ai-pm/ood-detection)
+
+#### 20230210-2059
+
+Used by:
+
+* [PML4DC](https://pml4dc.github.io/iclr2023/) submission
+
+#### 20230327-1214
+
+Used by:
+
+* [BOLLWM: A real-world dataset for bollworm pest monitoring from
+  cotton fields in India](https://arxiv.org/abs/2304.00763)
+
 ## Format
 
 ### Overview
