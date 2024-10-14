@@ -1,7 +1,7 @@
 Data can be aquired using the [AWS CLI](https://aws.amazon.com/cli/):
 
 ```bash
-$> aws s3 sync --no-progress s3://wadhwaniai-agri-opendata/ data/
+$> aws s3 sync --no-sign-request s3://wadhwaniai-agri-opendata/ data/
 ```
 
 The data directory will consists of images, along with metadata
